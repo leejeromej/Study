@@ -10,7 +10,7 @@ const store = {
   set(k, v, s = localStorage) { try { v == null ? s.removeItem(k) : s.setItem(k, JSON.stringify(v)); } catch { /* 사생활 보호 모드 */ } },
 };
 
-const SUBJECT = { bio: '생물', his: '한국사' };
+const SUBJECT = { bio: '생물', his: '한국사', ear: '지구과학', eng: '공학개론' };
 const CURSE = {
   silence: { icon: '🤐', name: '침묵', desc: '2문제 동안 대답 불가' },
   minus: { icon: '💥', name: '감점', desc: '1점 감점' },
@@ -60,7 +60,9 @@ function showHome() {
         <label class="field">방 이름<input name="name" maxlength="20" placeholder="퀴즈 한판"></label>
         <fieldset><legend>과목</legend><div class="chips">
           <label><input type="checkbox" name="sub" value="bio" checked><span>생물</span></label>
-          <label><input type="checkbox" name="sub" value="his" checked><span>한국사</span></label></div></fieldset>
+          <label><input type="checkbox" name="sub" value="his" checked><span>한국사</span></label>
+          <label><input type="checkbox" name="sub" value="ear" checked><span>지구과학</span></label>
+          <label><input type="checkbox" name="sub" value="eng" checked><span>공학개론</span></label></div></fieldset>
         <fieldset><legend>총 문제 수</legend><div class="chips">
           ${[10, 20, 30, 50].map((n) => `<label><input type="radio" name="total" value="${n}" ${n === 20 ? 'checked' : ''}><span>${n}문제</span></label>`).join('')}</div></fieldset>
         <fieldset><legend>문제당 시간</legend><div class="chips">
